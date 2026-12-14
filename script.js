@@ -581,32 +581,123 @@ if (previewButton) {
 
       "en-ar": {
         source: "Let's start with the idea and see how we can develop it.",
-        target: "لنبدأ بالفكرة ونرى كيف يمكننا تطويرها."
+/* =================================
+LIVE SPEECH RECOGNITION
+================================= */
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let recognition = null;
+let isListening = false;
+
+function updateButton() {
+  if (currentLanguage === "ar") {
+    previewButton.textContent = isListening
+      ? "إيقاف الاستماع"
+      : "ابدأ الاستماع";
+  } else {
+    previewButton.textContent = isListening
+      ? "Stop Listening"
+      : "Start Listening";
+  }
+}
+
+if (previewButton && sourcePreview && demoMessage) {
+
+  if (!SpeechRecognition) {
+
+    demoMessage.hidden = false;
+    demoMessage.textContent =
+      "المتصفح لا يدعم خاصية التعرف على الكلام.";
+
+  } else {
+
+    recognition = new SpeechRecognition();
+
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+      isListening = true;
+      updateButton();
+
+      demoMessage.hidden = false;
+      demoMessage.textContent = "الميكروفون يعمل، تحدث الآن.";
+    };
+
+    recognition.onresult = (event) => {
+
+      let finalText = "";
+      let interimText = "";
+
+      for (
+        let i = 0;
+        i < event.results.length;
+        i++
+      ) {
+
+        const transcript =
+          event.results[i][0].transcript;
+
+        if (event.results[i].isFinal) {
+          finalText += transcript + " ";
+        } else {
+          interimText += transcript;
+        }
+
       }
+
+      sourcePreview.textContent =
+        finalText + interimText;
 
     };
 
+    recognition.onerror = (event) => {
 
-    const example =
-      examples[source + "-" + target];
+      demoMessage.hidden = false;
+      demoMessage.textContent =
+        "حدث خطأ: " + event.error;
 
+    };
 
-    sourcePreview.textContent = example.source;
+    recognition.onend = () => {
 
-    targetPreview.textContent = example.target;
+      isListening = false;
+      updateButton();
 
+    };
 
-    demoMessage.hidden = false;
+    previewButton.addEventListener("click", () => {
 
-    demoMessage.textContent =
-      currentLanguage === "ar"
-        ? "هذه ترجمة نصية توضيحية وليست ترجمة صوتية مباشرة."
-        : "This is a text demonstration, not live speech translation.";
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
 
-  });
+      recognition.lang =
+        sourceLanguage.value === "ar"
+          ? "ar"
+          : "en-US";
+
+      sourcePreview.textContent = "";
+
+      try {
+        recognition.start();
+      } catch (error) {
+        demoMessage.hidden = false;
+        demoMessage.textContent =
+          "تعذر بدء الاستماع: " + error.message;
+      }
+
+    });
+
+    updateButton();
+
+  }
 
 }
-
 
 /* =================================
    FOOTER YEAR
