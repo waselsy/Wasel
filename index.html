@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d32">
+  <meta name="description" content="واصل، مساحة تترجم الكلام لحظة بلحظة وتقرّب المسافات بين اللغات.">
+  <title>واصل | الكلام يوصل</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Wasel home">
+
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M7 24h7m20 0h7M14 16.5c4.2 0 6.5 3.2 10 7.5 3.5 4.3 5.8 7.5 10 7.5M14 31.5c4.2 0 6.5-3.2 10-7.5 3.5-4.3 5.8-7.5 10-7.5"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"/>
+
+          <circle cx="7" cy="24" r="3" fill="#F2A978"/>
+          <circle cx="41" cy="24" r="3" fill="#F2A978"/>
+        </svg>
+      </span>
+
+      <span class="brand-word">
+        واصل
+        <span class="brand-latin">WASEL</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html" data-i18n="nav_home">الرئيسية</a>
+      <a class="nav-link" href="#translator" data-i18n="nav_translator">المترجم</a>
+      <a class="nav-link" href="about.html" data-i18n="nav_about">من نحن</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+
+      <a class="header-cta" href="#translator">
+        <span data-i18n="nav_try">جرّب واصل</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero shell">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="eyebrow">ترجمة صوتية أقرب إلى الحوار</span>
+        </div>
+
+        <h1 data-i18n="hero_title">
+          خلّي الكلام يوصل.<br>
+          <em>بلا حواجز.</em>
+        </h1>
+
+        <p class="hero-lead" data-i18n="hero_lead">
+          واصل يهدف إلى تحويل المحادثات والاجتماعات إلى تجربة مفهومة بلغتك، مع ترجمة صوتية مستمرة تحافظ على سير الحوار.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="button button-primary" href="#translator">
+            <span data-i18n="hero_cta">استكشف تجربة واصل</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="text-link" href="about.html">
+            <span data-i18n="hero_more">اكتشف قصتنا</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+        </div>
+
+        <div class="hero-proof">
+          <span class="proof-icon" aria-hidden="true">⌁</span>
+
+          <span data-i18n="hero_note">
+            نبدأ بالعربية والإنجليزية، ونبني الطريق للتواصل بلغات أكثر.
+          </span>
+        </div>
+
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of speech moving between languages">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="visual-caption caption-top">
+
+          <span class="tiny-wave">
+            <i></i><i></i><i></i><i></i>
+          </span>
+
+          <span data-i18n="visual_live">الكلام يتحرّك</span>
+        </div>
+
+        <div class="speech-card speech-ar" dir="rtl">
+
+          <span class="speech-label" data-i18n="visual_ar">بالعربية</span>
+
+          <strong data-i18n="visual_ar_text">
+            خلّينا نبدأ من الفكرة.
+          </strong>
+
+          <span class="speech-tail"></span>
+        </div>
+
+        <div class="bridge-symbol" aria-hidden="true">
+          <span class="bridge-line"></span>
+          <span class="bridge-core">↔</span>
+          <span class="bridge-line"></span>
+        </div>
+
+        <div class="speech-card speech-en" dir="ltr">
+
+          <span class="speech-label">IN ENGLISH</span>
+
+          <strong>Let’s start with the idea.</strong>
+
+          <span class="speech-tail"></span>
+        </div>
+
+        <div class="visual-caption caption-bottom">
+
+          <span class="pulse-dot"></span>
+
+          <span data-i18n="visual_caption">
+            المعنى يعبر. والحوار يستمر.
+          </span>
+        </div>
+
+        <div class="visual-spark spark-a">✳</div>
+        <div class="visual-spark spark-b">✳</div>
+
+      </div>
+    </section>
+
+    <section class="trust-strip shell" aria-label="Wasel principles">
+
+      <div>
+        <span class="strip-number">01</span>
+        <span data-i18n="principle_1">استمرارية الحوار</span>
+      </div>
+
+      <div>
+        <span class="strip-number">02</span>
+        <span data-i18n="principle_2">المعنى قبل الحرف</span>
+      </div>
+
+      <div>
+        <span class="strip-number">03</span>
+        <span data-i18n="principle_3">لغتك كما تتحدثها</span>
+      </div>
+
+    </section>
+
+    <section class="translator-section shell" id="translator">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="workspace_kicker">مساحة الترجمة</span>
+          </div>
+
+          <h2 data-i18n="workspace_title">
+            مساحة واحدة، <em>لغتان أقرب.</em>
+          </h2>
+
+          <p data-i18n="workspace_desc">
+            هذه معاينة لواجهة واصل. محرك الترجمة المباشرة سيُربط بعد استكمال الاختبارات التقنية.
+          </p>
+
+        </div>
+
+        <span class="prototype-badge">
+          <span></span>
+          <span data-i18n="prototype">معاينة تصميم</span>
+        </span>
+
+      </div>
+
+      <div class="translator-card">
+
+        <div class="translator-toolbar">
+
+          <div class="language-pair">
+
+            <label class="language-select">
+
+              <span class="sr-only" data-i18n="source_language">لغة الكلام</span>
+
+              <select id="sourceLanguage" aria-label="Source language">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+              </select>
+
+            </label>
+
+            <button class="swap-button" id="swapLanguages" type="button" aria-label="Swap languages">
+              ⇄
+            </button>
+
+            <label class="language-select">
+
+              <span class="sr-only" data-i18n="target_language">لغة الترجمة</span>
+
+              <select id="targetLanguage" aria-label="Target language">
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+              </select>
+
+            </label>
+
+          </div>
+
+          <div class="session-state">
+            <span class="state-dot"></span>
+            <span data-i18n="not_connected">غير متصل بمحرك الترجمة</span>
+          </div>
+
+        </div>
+
+        <div class="translation-panels">
+
+          <article class="language-panel source-panel">
+
+            <div class="panel-top">
+              <span class="panel-label" data-i18n="original_speech">الكلام الأصلي</span>
+              <span class="panel-language" id="sourcePanelLang">العربية</span>
+            </div>
+
+            <p class="panel-placeholder" id="sourcePreview" data-i18n="source_placeholder">
+              سيظهر الكلام الذي يلتقطه واصل هنا…
+            </p>
+
+            <div class="panel-footer">
+              <span class="sound-mark" aria-hidden="true">〰</span>
+              <span data-i18n="listening_placeholder">بانتظار بدء الجلسة</span>
+            </div>
+
+          </article>
+
+          <article class="language-panel translated-panel">
+
+            <div class="panel-top">
+              <span class="panel-label" data-i18n="translation">الترجمة</span>
+              <span class="panel-language" id="targetPanelLang">English</span>
+            </div>
+
+            <p class="panel-placeholder translated-placeholder" id="targetPreview" data-i18n="target_placeholder">
+              Your translation will appear here…
+            </p>
+
+            <div class="panel-footer">
+              <span class="translation-mark" aria-hidden="true">✳</span>
+              <span data-i18n="translation_placeholder">بانتظار الترجمة</span>
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="translator-bottom">
+
+          <div class="privacy-note">
+            <span aria-hidden="true">◇</span>
+            <span data-i18n="privacy_note">لا يتم تسجيل صوتك في هذه المعاينة.</span>
+          </div>
+
+          <button class="button button-dark" id="previewButton" type="button">
+
+            <span class="button-mic" aria-hidden="true">◉</span>
+
+            <span data-i18n="preview_button">
+              جرّب مثالًا توضيحيًا
+            </span>
+
+          </button>
+
+        </div>
+
+        <p class="demo-message" id="demoMessage" role="status" aria-live="polite" hidden></p>
+
+      </div>
+
+      <p class="under-card-note" data-i18n="under_card">
+        هذه النسخة تعرض التصميم والتفاعل الأساسي فقط، ولا تدّعي تقديم ترجمة صوتية حية قبل ربط المحرك واختباره.
+      </p>
+
+    </section>
+
+    <section class="feature-section shell">
+
+      <div class="feature-intro">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="why_kicker">لماذا واصل؟</span>
+        </div>
+
+        <h2 data-i18n="why_title">
+          التواصل لا يجب أن<br>
+          <em>يتوقف عند اللغة.</em>
+        </h2>
+
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <span class="feature-icon icon-wave">⌁</span>
+          <h3 data-i18n="feature_1_title">حوار مستمر</h3>
+          <p data-i18n="feature_1_desc">
+            الفكرة أن تتابع الحديث دون انتظار انتهاء كل جملة أو مقاطعة المتحدث.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon icon-context">◌</span>
+          <h3 data-i18n="feature_2_title">المعنى والسياق</h3>
+          <p data-i18n="feature_2_desc">
+            نسعى إلى ترجمة تنقل المقصود بصورة طبيعية، لا إلى استبدال الكلمات كلمةً بكلمة.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon icon-language">文</span>
+          <h3 data-i18n="feature_3_title">لهجات حقيقية</h3>
+          <p data-i18n="feature_3_desc">
+            نولي اللهجات العربية اهتمامًا خاصًا، لأن الناس لا يتحدثون دائمًا بالفصحى.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="closing-cta shell">
+
+      <div class="closing-mark" aria-hidden="true">↗</div>
+
+      <div>
+        <p class="closing-kicker" data-i18n="closing_kicker">
+          كل حوار يستحق أن يُفهم
+        </p>
+
+        <h2 data-i18n="closing_title">
+          خلّي اللغة مساحة لقاء،<br>
+          مو مسافة بين الناس.
+        </h2>
+      </div>
+
+      <a class="button button-light" href="about.html">
+        <span data-i18n="closing_button">تعرّف على واصل</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer shell">
+
+    <a class="brand footer-brand" href="index.html">
+
+      <span class="brand-mark" aria-hidden="true">↔</span>
+
+      <span class="brand-word">
+        واصل
+        <span class="brand-latin">WASEL</span>
+      </span>
+
+    </a>
+
+    <p data-i18n="footer_line">
+      واصل مشروع ناشئ، نبني فيه تجربة تجعل فهم بعضنا أسهل.
+    </p>
+
+    <div class="footer-links">
+      <a href="about.html" data-i18n="nav_about">من نحن</a>
+      <span>© <span id="year"></span> Wasel</span>
+    </div>
+
+  </footer>
+
+</body>
+  </html>
