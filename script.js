@@ -64,7 +64,7 @@ const translations = {
 
     privacy_note: "لا يتم تسجيل صوتك في هذه المعاينة.",
 
-    preview_button: "جرّب مثالًا توضيحيًا",
+    preview_button: "ابدأ الاستماع",
 
     under_card:
       "هذه النسخة تعرض التصميم والتفاعل الأساسي فقط، ولا تدّعي تقديم ترجمة صوتية حية قبل ربط المحرك واختباره.",
@@ -98,9 +98,6 @@ const translations = {
 
     footer_line:
       "واصل مشروع ناشئ، نبني فيه تجربة تجعل فهم بعضنا أسهل.",
-
-
-    /* ABOUT PAGE */
 
     about_kicker: "قصتنا ورؤيتنا",
 
@@ -229,7 +226,7 @@ const translations = {
     privacy_note:
       "Your voice is not recorded in this preview.",
 
-    preview_button: "Play a sample preview",
+    preview_button: "Start Listening",
 
     under_card:
       "This version demonstrates the interface only. Live speech translation will be available after the engine is connected and tested.",
@@ -263,9 +260,6 @@ const translations = {
 
     footer_line:
       "Wasel is an early-stage project building a more accessible way to understand one another.",
-
-
-    /* ABOUT PAGE */
 
     about_kicker: "Our story and vision",
 
@@ -340,7 +334,8 @@ const translations = {
    LANGUAGE MANAGEMENT
 ================================= */
 
-const languageToggle = document.getElementById("languageToggle");
+const languageToggle =
+  document.getElementById("languageToggle");
 
 let currentLanguage =
   localStorage.getItem("wasel-language") || "ar";
@@ -365,8 +360,6 @@ function setLanguage(language) {
   document.body.lang = language;
 
 
-  /* Update all translated elements */
-
   document.querySelectorAll("[data-i18n]").forEach(element => {
 
     const key = element.dataset.i18n;
@@ -374,15 +367,11 @@ function setLanguage(language) {
     const translatedText = translations[language][key];
 
     if (translatedText !== undefined) {
-
       element.innerHTML = translatedText;
-
     }
 
   });
 
-
-  /* Update language button */
 
   if (languageToggle) {
 
@@ -392,12 +381,8 @@ function setLanguage(language) {
   }
 
 
-  /* Save preference */
-
   localStorage.setItem("wasel-language", language);
 
-
-  /* Update document title */
 
   if (window.location.pathname.endsWith("about.html")) {
 
@@ -414,6 +399,8 @@ function setLanguage(language) {
         : "Wasel | Let Meaning Connect";
 
   }
+
+  updateButton();
 
 }
 
@@ -530,7 +517,7 @@ if (swapLanguages && sourceLanguage && targetLanguage) {
 
 
 /* =================================
-   DEMO PREVIEW
+   LIVE SPEECH RECOGNITION
 ================================= */
 
 const previewButton =
@@ -546,45 +533,6 @@ const targetPreview =
   document.getElementById("targetPreview");
 
 
-if (previewButton) {
-
-  previewButton.addEventListener("click", () => {
-
-    if (!demoMessage) {
-      return;
-    }
-
-    const source = sourceLanguage.value;
-    const target = targetLanguage.value;
-
-
-    if (source === target) {
-
-      demoMessage.hidden = false;
-
-      demoMessage.textContent =
-        currentLanguage === "ar"
-          ? "اختاري لغتين مختلفتين لتجربة المثال."
-          : "Choose two different languages to preview the example.";
-
-      return;
-
-    }
-
-
-    const examples = {
-
-      "ar-en": {
-        source: "خلّينا نبدأ من الفكرة ونشوف كيف ممكن نطوّرها.",
-        target: "Let's start with the idea and see how we can develop it."
-      },
-
-      "en-ar": {
-        source: "Let's start with the idea and see how we can develop it.",
-/* =================================
-LIVE SPEECH RECOGNITION
-================================= */
-
 const SpeechRecognition =
   window.SpeechRecognition ||
   window.webkitSpeechRecognition;
@@ -592,23 +540,34 @@ const SpeechRecognition =
 let recognition = null;
 let isListening = false;
 
+
 function updateButton() {
+
+  if (!previewButton) return;
+
   if (currentLanguage === "ar") {
+
     previewButton.textContent = isListening
       ? "إيقاف الاستماع"
       : "ابدأ الاستماع";
+
   } else {
+
     previewButton.textContent = isListening
       ? "Stop Listening"
       : "Start Listening";
+
   }
+
 }
+
 
 if (previewButton && sourcePreview && demoMessage) {
 
   if (!SpeechRecognition) {
 
     demoMessage.hidden = false;
+
     demoMessage.textContent =
       "المتصفح لا يدعم خاصية التعرف على الكلام.";
 
@@ -619,32 +578,39 @@ if (previewButton && sourcePreview && demoMessage) {
     recognition.continuous = true;
     recognition.interimResults = true;
 
+
     recognition.onstart = () => {
+
       isListening = true;
+
       updateButton();
 
       demoMessage.hidden = false;
-      demoMessage.textContent = "الميكروفون يعمل، تحدث الآن.";
+
+      demoMessage.textContent =
+        "الميكروفون يعمل، تحدث الآن.";
+
     };
+
 
     recognition.onresult = (event) => {
 
       let finalText = "";
       let interimText = "";
 
-      for (
-        let i = 0;
-        i < event.results.length;
-        i++
-      ) {
+      for (let i = 0; i < event.results.length; i++) {
 
         const transcript =
           event.results[i][0].transcript;
 
         if (event.results[i].isFinal) {
+
           finalText += transcript + " ";
+
         } else {
+
           interimText += transcript;
+
         }
 
       }
@@ -654,26 +620,34 @@ if (previewButton && sourcePreview && demoMessage) {
 
     };
 
+
     recognition.onerror = (event) => {
 
       demoMessage.hidden = false;
+
       demoMessage.textContent =
         "حدث خطأ: " + event.error;
 
     };
 
+
     recognition.onend = () => {
 
       isListening = false;
+
       updateButton();
 
     };
 
+
     previewButton.addEventListener("click", () => {
 
       if (isListening) {
+
         recognition.stop();
+
         return;
+
       }
 
       recognition.lang =
@@ -684,20 +658,24 @@ if (previewButton && sourcePreview && demoMessage) {
       sourcePreview.textContent = "";
 
       try {
+
         recognition.start();
+
       } catch (error) {
+
         demoMessage.hidden = false;
+
         demoMessage.textContent =
           "تعذر بدء الاستماع: " + error.message;
+
       }
 
     });
 
-    updateButton();
-
   }
 
 }
+
 
 /* =================================
    FOOTER YEAR
@@ -721,3 +699,4 @@ if (yearElement) {
 setLanguage(currentLanguage);
 
 updateLanguageLabels();
+updateButton();
