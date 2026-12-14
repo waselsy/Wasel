@@ -539,6 +539,8 @@ const SpeechRecognition =
 
 let recognition = null;
 let isListening = false;
+let shouldListen = false;
+let isStarting = false;
 
 
 function updateButton() {
@@ -547,15 +549,44 @@ function updateButton() {
 
   if (currentLanguage === "ar") {
 
-    previewButton.textContent = isListening
+    previewButton.textContent = shouldListen
       ? "إيقاف الاستماع"
       : "ابدأ الاستماع";
 
   } else {
 
-    previewButton.textContent = isListening
+    previewButton.textContent = shouldListen
       ? "Stop Listening"
       : "Start Listening";
+
+  }
+
+}
+
+
+function startRecognition() {
+
+  if (!shouldListen || isStarting || isListening) {
+    return;
+  }
+
+  try {
+
+    isStarting = true;
+    recognition.start();
+
+  } catch (error) {
+
+    isStarting = false;
+
+    if (error.name !== "InvalidStateError") {
+
+      demoMessage.hidden = false;
+
+      demoMessage.textContent =
+        "تعذر بدء الاستماع: " + error.message;
+
+    }
 
   }
 
@@ -581,6 +612,7 @@ if (previewButton && sourcePreview && demoMessage) {
 
     recognition.onstart = () => {
 
+      isStarting = false;
       isListening = true;
 
       updateButton();
@@ -628,23 +660,52 @@ if (previewButton && sourcePreview && demoMessage) {
       demoMessage.textContent =
         "حدث خطأ: " + event.error;
 
+      if (
+        event.error === "not-allowed" ||
+        event.error === "service-not-allowed" ||
+        event.error === "audio-capture"
+      ) {
+
+        shouldListen = false;
+        updateButton();
+
+      }
+
     };
 
 
     recognition.onend = () => {
 
       isListening = false;
+      isStarting = false;
 
-      updateButton();
+      if (shouldListen) {
+
+        setTimeout(() => {
+          startRecognition();
+        }, 500);
+
+      } else {
+
+        updateButton();
+
+      }
 
     };
 
 
     previewButton.addEventListener("click", () => {
 
-      if (isListening) {
+      if (shouldListen) {
+
+        shouldListen = false;
 
         recognition.stop();
+
+        updateButton();
+
+        demoMessage.textContent =
+          "تم إيقاف الاستماع.";
 
         return;
 
@@ -657,18 +718,11 @@ if (previewButton && sourcePreview && demoMessage) {
 
       sourcePreview.textContent = "";
 
-      try {
+      shouldListen = true;
 
-        recognition.start();
+      updateButton();
 
-      } catch (error) {
-
-        demoMessage.hidden = false;
-
-        demoMessage.textContent =
-          "تعذر بدء الاستماع: " + error.message;
-
-      }
+      startRecognition();
 
     });
 
@@ -700,3 +754,7 @@ setLanguage(currentLanguage);
 
 updateLanguageLabels();
 updateButton();
+
+تنبيه تقني: إعادة التشغيل التلقائي محاولة لاستمرار الاستماع، وليست ضمانًا أن المتصفح سيبقي الميكروفون مفتوحًا بلا انقطاع. وقد تظهر أخطاء من خدمة التعرف نفسها.
+
+بعد الحفظ، اختبري التوقف والصمت ثم الكلام مجددًا. ولا نعتبر مشكلة دقة العربية محلولة بهذا التعديل.
