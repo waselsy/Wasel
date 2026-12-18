@@ -4,7 +4,7 @@ Real-time multilingual translation platform.
 
 ## Vision
 Breaking language barriers and making communication
-between people from different linguistic backgrounds easier.
+between people from different linguistic backgrounds easier. ..
 
 ## Initial Languages
 - Arabic
